@@ -36,10 +36,9 @@
 
     <main id="main">
       <section class="hero" id="top">
-        <canvas id="globe-canvas" aria-hidden="true"></canvas>
         <div class="hero-content">
           <p class="eyebrow">INTELLIGENCE <em>·</em> INNOVATION <em>·</em> ENTREPRENEURSHIP <em>·</em> IMPACT</p>
-          <h1>Building extraordinary<br>businesses through<br><span>collective intelligence.</span></h1>
+          <h1>Building extraordinary<br class="desktop-break"> businesses through<br class="desktop-break"> <span>collective intelligence.</span></h1>
           <p class="hero-copy">Soloprenure Group is a founder-led entrepreneurial organization designed to research, build and operate commercially sustainable products across industries — with professional AI capabilities and human judgment working together.</p>
           <div class="hero-actions">
             <a class="button primary" href="#organization">Explore our organization <span>↗</span></a>
@@ -52,28 +51,29 @@
           </div>
         </div>
 
-        <div class="globe-caption" aria-hidden="true">
-          <span class="caption-line"></span>
-          <span>One organization.<br>Many possibilities.</span>
-        </div>
-
-        <div class="department-nodes" aria-label="Core departments">
-          <button class="dept-node research" data-dept="research" style="--x:72%;--y:9%">
+        <div class="hero-visual" aria-label="Five core departments around the Soloprenure Group globe">
+          <canvas id="globe-canvas" aria-hidden="true"></canvas>
+          <div class="department-nodes" aria-label="Core departments">
+          <button type="button" class="dept-node research" data-dept="research" aria-pressed="false">
             <span class="node-icon">⌁</span><strong>Research &amp;<br>Intelligence</strong>
           </button>
-          <button class="dept-node strategy" data-dept="strategy" style="--x:91%;--y:28%">
+          <button type="button" class="dept-node strategy" data-dept="strategy" aria-pressed="false">
             <span class="node-icon">♞</span><strong>Strategy &amp;<br>Business</strong>
           </button>
-          <button class="dept-node engineering" data-dept="engineering" style="--x:86%;--y:73%">
+          <button type="button" class="dept-node engineering" data-dept="engineering" aria-pressed="false">
             <span class="node-icon">&lt;/&gt;</span><strong>Product &amp;<br>Engineering</strong>
           </button>
-          <button class="dept-node marketing" data-dept="marketing" style="--x:57%;--y:78%">
+          <button type="button" class="dept-node marketing" data-dept="marketing" aria-pressed="false">
             <span class="node-icon">◒</span><strong>Marketing &amp;<br>Sales</strong>
           </button>
-          <button class="dept-node operations" data-dept="operations" style="--x:51%;--y:29%">
+          <button type="button" class="dept-node operations" data-dept="operations" aria-pressed="false">
             <span class="node-icon">✣</span><strong>Operations &amp;<br>Corporate Services</strong>
           </button>
           <div class="globe-core" aria-hidden="true"><span class="brand-mark large"><i></i><i></i></span><b>SOLOPRENURE</b><small>GROUP</small></div>
+          </div>
+          <div class="globe-caption" aria-hidden="true">
+            <span class="caption-line"></span><span>One organization. Many possibilities.</span>
+          </div>
         </div>
       </section>
 
@@ -101,11 +101,11 @@
           <div class="dept-insight" aria-live="polite"><strong>Click a department</strong><p>See how each capability contributes to founder-led execution.</p></div>
         </div>
         <div class="department-grid">
-          <article data-card="research"><span class="card-number">D01</span><div class="card-symbol">⌁</div><h3>Research &amp;<br>Intelligence</h3><p>Market discovery, evidence, experimentation and learning.</p></article>
-          <article data-card="strategy"><span class="card-number">D02</span><div class="card-symbol">♞</div><h3>Strategy &amp;<br>Business Management</h3><p>Choices, economics, priorities and business direction.</p></article>
-          <article data-card="engineering"><span class="card-number">D03</span><div class="card-symbol">&lt;/&gt;</div><h3>Product &amp;<br>Engineering</h3><p>Design, architecture, delivery quality and technology.</p></article>
-          <article data-card="marketing"><span class="card-number">D04</span><div class="card-symbol">◒</div><h3>Marketing &amp;<br>Sales</h3><p>Positioning, distribution, customer discovery and growth.</p></article>
-          <article data-card="operations"><span class="card-number">D05</span><div class="card-symbol">✣</div><h3>Operations &amp;<br>Corporate Services</h3><p>Governance, finance, risk, support and continuity.</p></article>
+          <article data-card="research" role="button" tabindex="0" aria-pressed="false"><span class="card-number">D01</span><div class="card-symbol">⌁</div><h3>Research &amp;<br>Intelligence</h3><p>Market discovery, evidence, experimentation and learning.</p></article>
+          <article data-card="strategy" role="button" tabindex="0" aria-pressed="false"><span class="card-number">D02</span><div class="card-symbol">♞</div><h3>Strategy &amp;<br>Business Management</h3><p>Choices, economics, priorities and business direction.</p></article>
+          <article data-card="engineering" role="button" tabindex="0" aria-pressed="false"><span class="card-number">D03</span><div class="card-symbol">&lt;/&gt;</div><h3>Product &amp;<br>Engineering</h3><p>Design, architecture, delivery quality and technology.</p></article>
+          <article data-card="marketing" role="button" tabindex="0" aria-pressed="false"><span class="card-number">D04</span><div class="card-symbol">◒</div><h3>Marketing &amp;<br>Sales</h3><p>Positioning, distribution, customer discovery and growth.</p></article>
+          <article data-card="operations" role="button" tabindex="0" aria-pressed="false"><span class="card-number">D05</span><div class="card-symbol">✣</div><h3>Operations &amp;<br>Corporate Services</h3><p>Governance, finance, risk, support and continuity.</p></article>
         </div>
       </section>
 

@@ -1,0 +1,36 @@
+name: Responsive layout checks
+
+on:
+  pull_request:
+    paths:
+      - index.html
+      - styles.css
+      - app.js
+      - tests/**
+      - .github/workflows/responsive-layout.yml
+
+permissions:
+  contents: read
+
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependencies
+        run: npm install --no-save --no-package-lock playwright@1.58.2
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check responsive layout and interactions
+        run: node tests/responsive-layout.cjs
+      - name: Upload layout screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-layout-screenshots
+          path: layout-screenshots/
+          if-no-files-found: ignore
