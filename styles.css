@@ -244,3 +244,8 @@ footer .brand{color:#f5f7ff}
 .department-card:focus-visible,.department-nav-link:focus-visible,.back-link:focus-visible{outline:2px solid var(--agent-accent,#7adfff);outline-offset:4px}
 @media(max-width:750px){.detail-main{padding:1.5rem 5vw 0}.detail-hero{grid-template-columns:1fr;gap:1.7rem;padding-bottom:2.5rem}.agent-figure{width:100%;max-width:420px;margin:auto}.detail-header{gap:.5rem}.detail-header .brand{font-size:.76rem}.detail-header .back-link{padding:.55rem .8rem;font-size:.74rem}.responsibility-grid,.detail-output{grid-template-columns:1fr}.detail-section{padding:2.2rem 0}.detail-contact{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem}.department-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:370px){.detail-header .brand-mark{display:none}.department-nav{grid-template-columns:1fr}}
+
+/* Hardware-accelerated homepage globe; the original Canvas stays as fallback. */
+.globe-webgl{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0}
+.hero-visual.globe3d-ready .globe-webgl{opacity:1}
+.hero-visual.globe3d-ready #globe-canvas{opacity:0}
