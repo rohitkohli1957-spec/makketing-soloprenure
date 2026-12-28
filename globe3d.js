@@ -14,6 +14,9 @@ async function initialiseGlobe() {
   };
   const signal = active => {
     root.classList.toggle('globe3d-ready', active);
+    // Inline visibility also protects against a stale cached stylesheet.
+    fallback.style.visibility = active ? 'hidden' : 'visible';
+    if (renderer?.domElement) renderer.domElement.style.visibility = active ? 'visible' : 'hidden';
     root.dataset.globeRenderer = active ? 'threejs' : 'canvas';
     root.dispatchEvent(new CustomEvent('globe-renderer-change', { detail: { active } }));
   };
@@ -36,12 +39,15 @@ async function initialiseGlobe() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.35 : 1.75));
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.className = 'globe-webgl';
+    renderer.domElement.id = 'globe-threejs-canvas';
+    // Always overlay the fallback's exact bounds; never participate in layout flow.
+    Object.assign(renderer.domElement.style, { position:'absolute', inset:'0', width:'100%', height:'100%', display:'block', zIndex:'1', pointerEvents:'none', visibility:'hidden' });
     renderer.domElement.setAttribute('aria-hidden', 'true');
     root.insertBefore(renderer.domElement, root.querySelector('.department-nodes'));
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
-    camera.position.set(0, 0, 8.5);
+    camera.position.set(0, -0.12, 8.5);
     const globe = new THREE.Group();
     globe.rotation.z = -0.16;
     scene.add(globe);
